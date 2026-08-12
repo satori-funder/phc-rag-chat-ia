@@ -1,0 +1,5 @@
+# Credenciales y datos sensibles
+.env
+*.key
+*.pem
+samples/
