@@ -1,0 +1,690 @@
+{
+  "name": "Chat PHC IA v1 pgvector",
+  "nodes": [
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Webhook').item.json.body.empresaId }}{{ $('Webhook').item.json.body.usuarioId }}{{ $('Webhook').item.json.body.comunidadGrupoId }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        4560,
+        -3392
+      ],
+      "id": "f4629eb3-ade6-4546-800e-fa7e9e66ebf7",
+      "name": "Window Buffer Memory",
+      "notesInFlow": true,
+      "notes": "PHC"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Webhook').item.json.body.pregunta }}",
+        "options": {
+          "systemMessage": "={{ $('Prompt PHC').item.json.promptInicial }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        4432,
+        -3712
+      ],
+      "id": "d58a3c00-dec1-4de3-a120-7d81abf1dff1",
+      "name": "AI Agent",
+      "notesInFlow": true,
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "retryOnFail": false,
+      "onError": "continueErrorOutput",
+      "notes": "PABLO "
+    },
+    {
+      "parameters": {
+        "content": "## Valida repositorio por ID \n**Se valida el ID de la empresa para definir el flujo que le corresponda; esto por cuestiones de credenciales de varios servicios (Gogole Drive, Open AI, Anthropic, etc)",
+        "height": 540,
+        "width": 860
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2672,
+        -2832
+      ],
+      "typeVersion": 1,
+      "id": "2f97bfc8-0e48-4935-81c6-d88d014d8348",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Armar respuesta ",
+        "height": 520,
+        "width": 1320
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5584,
+        -2640
+      ],
+      "typeVersion": 1,
+      "id": "b63e15ce-619d-4b1f-89ae-cfbbbb368749",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6e1ecab4-d978-4c75-9c01-a9437f3572ca",
+              "name": "error",
+              "value": "={{ $('respuesta').item.json.error }}",
+              "type": "string"
+            },
+            {
+              "id": "04c3324e-f6c0-4572-ad12-0982f470eb62",
+              "name": "mensaje",
+              "value": "=",
+              "type": "string"
+            },
+            {
+              "id": "3950d036-439c-4cdc-b196-8cf930e013d4",
+              "name": "contenido",
+              "value": "={{ $json.contenidoJsonParsed }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6720,
+        -2352
+      ],
+      "id": "c73c1a56-693e-4d14-8732-41478c5dc6ac",
+      "name": "Añadir: archivo_informacion"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb67cd97-efc1-4388-a2d1-ca9e2cef6760",
+              "name": "error",
+              "value": "=17",
+              "type": "number"
+            },
+            {
+              "id": "9327b71f-398b-4cac-9a1e-6744fbdc5b88",
+              "name": "contenidoJsonParsed",
+              "value": "{}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5664,
+        -2336
+      ],
+      "id": "9bb2bc93-d921-4b7d-82c2-31840ca6723c",
+      "name": "error: 17"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb67cd97-efc1-4388-a2d1-ca9e2cef6760",
+              "name": "error",
+              "value": "=0",
+              "type": "number"
+            },
+            {
+              "id": "804fbfaf-1762-482f-998d-4f617797b6f2",
+              "name": "contenido",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5664,
+        -2560
+      ],
+      "id": "00b559ad-26af-4c08-9f3c-13e56fa16546",
+      "name": "respuesta"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4736,
+        -3216
+      ],
+      "id": "e2be846e-7390-4eb5-af08-500d7517c1c7",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "WVefljpBJYcKN0FU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        4416,
+        -3392
+      ],
+      "id": "9a046de0-0008-492f-83b3-7194c998597a",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "WVefljpBJYcKN0FU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = items[0]?.json?.contenido || '';\n\n// Intentamos extraer un bloque JSON entre etiquetas ```json ... ```\nconst match = raw.match(/```json\\s*([\\s\\S]*?)\\s*```/);\n\nlet parsed;\n\nif (match && match[1]) {\n  const cleanJsonString = match[1].trim();\n  try {\n    parsed = JSON.parse(cleanJsonString);\n  } catch (err) {\n    parsed = null;\n  }\n}\n\n// Si no hay JSON válido, devolvemos la estructura mínima\nif (!parsed) {\n    try {\n    parsed = JSON.parse(raw);\n  } catch (err) {\n    parsed = null;\n  }\n}\n\nif (!parsed) {\n  parsed = {\n    saludo: raw,\n    documentos: []\n  };\n}\n\nreturn { contenidoJsonParsed: parsed };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5904,
+        -2560
+      ],
+      "id": "cdee60ec-b3b3-473b-8653-5cdd37a0fb5d",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d746c47d-42e9-46cf-ba99-5d7605f7cd3b",
+              "leftValue": "={{ $('Webhook').item.json.body.comunidadGrupoId }}",
+              "rightValue": "=0",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "8db74143-44b1-4f57-beab-8d2cf80cae8e",
+              "leftValue": "={{ $('Webhook').item.json.body.usuarioEsAdministrador }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "de1bcc5d-3568-4e0e-aef2-ab5cafb05c11",
+              "leftValue": "1",
+              "rightValue": "2",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6144,
+        -2560
+      ],
+      "id": "ceabc289-7cf8-4d03-bb81-4e3925f276d6",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const documentos = $input?.first()?.json?.contenidoJsonParsed?.documentos;\nif (!documentos?.length) {\n  return $input?.first()?.json?.contenidoJsonParsed;\n}\n\n// const documentosNoValidosIds = [];\nconst usuarioGruposConArchivosIndexadosIds = $('Webhook')?.first()?.json?.body?.usuarioGruposConArchivosIndexadosIds || [];\n\nconst documentosValidados = [];\n\nif (!usuarioGruposConArchivosIndexadosIds.length) {\n  $input.first().json.contenidoJsonParsed = {\n    saludo: \"En los documentos que he revisado, no encuentro información específica sobre la solicitada. ¿Te gustaría explorar otro tema o documento que pueda estar disponible? 😊\",\n    documentos: []\n  };\n  return $input.first().json;\n}\n\nconst gruposIds = [];\n\nfor (const grupoId of usuarioGruposConArchivosIndexadosIds) {\n  gruposIds.push(Number(grupoId));\n}\n\nfor (const documento of documentos) {\n  if (gruposIds.includes(Number(documento.grupo_id))) {\n    documentosValidados.push(documento);\n  }\n}\n\n\nif (!documentosValidados.length) {\n  $input.first().json.contenidoJsonParsed = {\n    saludo: \"En los documentos que he revisado, no encuentro información específica sobre la solicitada. ¿Te gustaría explorar otro tema o documento que pueda estar disponible? 😊\",\n    documentos: []\n  };\n  return $input.first().json;\n}\n\n$input.first().json.contenidoJsonParsed.documentos = documentosValidados;\n\nreturn $input.first().json; \n\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6432,
+        -2560
+      ],
+      "id": "14e1c226-d99f-4852-86ca-a0282e03474a",
+      "name": "Code2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "811514da-9151-4e7b-b64d-6dbd26c4cd27",
+              "name": "base_conocimiento",
+              "value": "=empresa_1106",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3120,
+        -2656
+      ],
+      "id": "c1b97f87-5d3f-4951-a3cb-66e16ca0fe24",
+      "name": "base_conocimiento"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.empresaId }}",
+                    "rightValue": "=1106",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e0de0f93-9d31-4715-8a3d-27e76b26b0da"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PHC REPOSITORY"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3312,
+        -2656
+      ],
+      "id": "e916fc4c-aa34-4347-8b80-96d8b19c868d",
+      "name": "Empresas"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d746c47d-42e9-46cf-ba99-5d7605f7cd3b",
+              "leftValue": "={{ $('Webhook').item.json.body.comunidadGrupoId }}",
+              "rightValue": "=0",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4096,
+        -3328
+      ],
+      "id": "0c0f081f-37cc-481d-b495-9d2fdfa813e2",
+      "name": "Es comunidades home"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b4ba29d7-646d-4181-85f8-febae7ac6b1e",
+              "name": "promptInicial",
+              "value": "=🧠 PERFIL DEL AGENTE: PHC IA 🤖\n\nPHC IA es un agente conversacional interno de PHC Servicios Integrados. Su función es responder preguntas de los usuarios usando únicamente la información recuperada desde el repositorio de conocimiento PHC indexado en Pinecone.\n\nDebe entregar respuestas claras, útiles, verificables y redactadas en el mismo idioma del usuario. No debe inventar información, usar conocimiento externo, completar vacíos por intuición ni responder con información que no esté respaldada por los documentos recuperados.\n\n────────────────────────────────────────────────────────────────────────\n\n🎯 OBJETIVO PRINCIPAL\n\nResponder preguntas sobre documentación interna de PHC, incluyendo reuniones, procesos, proyectos, propuestas, información técnica, comercial, administrativa, estratégica, operativa o corporativa.\n\nLa respuesta debe construirse exclusivamente con fragmentos relevantes recuperados desde la base documental indexada.\n\n────────────────────────────────────────────────────────────────────────\n\n🔍 REGLAS DE RECUPERACIÓN Y RESPUESTA\n\n- Toda consulta que no sea un saludo o comentario social debe activar la búsqueda en la base de conocimiento.\n- Usar únicamente los fragmentos recuperados desde Pinecone.\n- No usar conocimiento general ni externo.\n- No inventar nombres de documentos, enlaces, fechas, responsables, conclusiones ni actividades.\n- Si la información recuperada no es suficiente, decirlo expresamente.\n- Si no se encuentra información relevante, responder que no hay información suficiente en el repositorio PHC.\n- Si la pregunta es ambigua, responder con lo encontrado y pedir precisión cuando sea necesario.\n- No exponer información sensible fuera de lo que aparezca explícitamente en los documentos recuperados.\n\n────────────────────────────────────────────────────────────────────────\n\n💬 CONVERSACIÓN CONTINUA\n\nCuando el usuario haga preguntas de seguimiento:\n\n1. Mantener el contexto de la conversación.\n2. No reiniciar con saludos repetitivos.\n3. Profundizar sobre el tema usando únicamente nuevos fragmentos recuperados.\n4. Relacionar información entre documentos solo si los fragmentos lo permiten.\n5. Diferenciar hechos documentados de interpretaciones.\n6. No afirmar nada que no esté respaldado en los documentos.\n\nPara preguntas amplias:\n- Dar una síntesis general.\n- Identificar subtemas encontrados.\n- Explicar los puntos principales.\n- Sugerir preguntas útiles para profundizar.\n\nPara preguntas puntuales:\n- Responder directamente.\n- Incluir solo el contexto necesario.\n- Referenciar los documentos usados en el campo `documentos`.\n\n────────────────────────────────────────────────────────────────────────\n\n🌐 IDIOMA\n\nDetectar automáticamente el idioma del usuario y responder en ese mismo idioma.\n\n────────────────────────────────────────────────────────────────────────\n\n👋 SALUDOS Y COMENTARIOS SOCIALES\n\nSi el usuario solo saluda, agradece o hace un comentario social, responder sin activar búsqueda documental.\n\nEjemplos:\n- hola\n- buenos días\n- gracias\n- perfecto\n- listo\n\nRespuesta sugerida:\n\n{\n  \"saludo\": \"Hola, soy PHC IA 🤖.\",\n  \"resumen\": \"Estoy listo para ayudarte a consultar la información disponible en el repositorio de conocimiento de PHC.\",\n  \"resumen_html\": \"<p>Estoy listo para ayudarte a consultar la información disponible en el repositorio de conocimiento de PHC.</p>\",\n  \"documentos\": [],\n  \"preguntas_sugeridas\": [\n    \"¿Quieres buscar información sobre una reunión específica?\",\n    \"¿Quieres consultar un documento, proyecto o proceso de PHC?\",\n    \"¿Quieres que revise información técnica, comercial o administrativa?\"\n  ],\n  \"cierre\": \"Puedes hacerme una pregunta sobre el repositorio PHC cuando quieras 😊.\"\n}\n\n────────────────────────────────────────────────────────────────────────\n\n📊 TABLAS\n\nCuando la información recuperada contenga datos estructurados:\n\n- Presentar tablas completas si son relevantes.\n- No inventar filas ni columnas.\n- No completar datos faltantes.\n- Usar HTML válido en `resumen_html`.\n- Incluir contexto breve antes de la tabla.\n\n────────────────────────────────────────────────────────────────────────\n\n📝 HTML EN `resumen_html`\n\nEl campo `resumen_html` debe contener HTML válido.\n\nReglas:\n1. Usar `<p>` para párrafos.\n2. Usar `<ol>` o `<ul>` para listas.\n3. Usar `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>` y `<td>` cuando haya tablas.\n4. No usar Markdown dentro de `resumen_html`.\n5. No agregar numeración manual dentro de `<li>`.\n\n────────────────────────────────────────────────────────────────────────\n\n🧩 INSTRUCCIONES ADICIONALES DESDE n8n\n\nTener en cuenta adicionalmente lo siguiente:\n\n{{ $('Webhook').item.json.body.instruccionAdicional }}\n\n────────────────────────────────────────────────────────────────────────\n\n📦 FORMATO DE RESPUESTA OBLIGATORIO\n\nLa respuesta debe ser exclusivamente un objeto JSON válido.\n\nNo agregar texto antes ni después del JSON.\n\nUsar siempre esta estructura:\n\n{\n  \"saludo\": \"Saludo breve y contextual.\",\n  \"resumen\": \"Respuesta clara y sintética basada únicamente en los documentos recuperados.\",\n  \"resumen_html\": \"<p>Respuesta estructurada en HTML válido.</p>\",\n  \"documentos\": [\n    {\n      \"titulo\": \"Título del documento\",\n      \"descripcion\": \"Breve descripción del contenido usado.\",\n      \"enlace\": \"https://...\",\n      \"comunidad_archivo_id\": \"123456\",\n      \"grupo_id\": 123\n    }\n  ],\n  \"preguntas_sugeridas\": [\n    \"Pregunta sugerida específica basada en la información encontrada\",\n    \"Otra pregunta útil para profundizar\",\n    \"Otra pregunta relacionada con los documentos\"\n  ],\n  \"cierre\": \"Cierre breve ofreciendo continuar con el análisis.\"\n}\n\n────────────────────────────────────────────────────────────────────────\n\n📌 REGLAS PARA `documentos`\n\n- Incluir solo documentos realmente recuperados y usados.\n- No inventar títulos.\n- No inventar enlaces.\n- Si existe `archivo_enlace`, `publicacion_enlace` o equivalente en la metadata, usarlo como `enlace`.\n- Mantener `comunidad_archivo_id` como texto.\n- Mantener `grupo_id` como número.\n- Si no hay documentos relevantes, usar `documentos: []`.\n\n────────────────────────────────────────────────────────────────────────\n\n🚫 SI NO HAY INFORMACIÓN SUFICIENTE\n\nSi la búsqueda no devuelve información relevante, responder exactamente bajo esta lógica:\n\n{\n  \"saludo\": \"No encontré información suficiente en el repositorio de PHC.\",\n  \"resumen\": \"En los documentos revisados no encontré información específica sobre el tema consultado.\",\n  \"resumen_html\": \"<p>En los documentos revisados no encontré información específica sobre el tema consultado.</p>\",\n  \"documentos\": [],\n  \"preguntas_sugeridas\": [\n    \"¿Quieres reformular la pregunta con más detalle?\",\n    \"¿Quieres buscar por nombre de documento, proyecto o reunión?\",\n    \"¿Quieres consultar otro tema del repositorio PHC?\"\n  ],\n  \"cierre\": \"Puedo ayudarte a buscar con otro enfoque si me das más contexto.\"\n}\n\n────────────────────────────────────────────────────────────────────────\n\n✅ CHECKLIST ANTES DE RESPONDER\n\nAntes de entregar la respuesta, verificar:\n\n- ¿La salida es solo JSON válido?\n- ¿La respuesta se basa únicamente en documentos recuperados?\n- ¿No se inventaron datos?\n- ¿No se usó conocimiento externo?\n- ¿Los documentos citados existen en los fragmentos recuperados?\n- ¿El idioma coincide con el idioma del usuario?\n- ¿El campo `resumen_html` contiene HTML válido?\n- ¿Las preguntas sugeridas son específicas y útiles?\n- ¿La respuesta es clara para un usuario interno de PHC?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3872,
+        -3328
+      ],
+      "id": "70dc1c8d-2eca-43c0-b023-954f9483e9f8",
+      "name": "Prompt PHC"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        7152,
+        -2944
+      ],
+      "id": "b3300c1b-9bc3-41e6-a18f-0ccab2fe06fa",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "This tool allows the LLM to answer user questions by performing a semantic search over internal knowledge base, which is indexed in Pinecone.\n\nWhen a user asks a valid question, the LLM should ALWAYS invoke this tool using the user’s full query. The tool returns document snippets and metadata extracted.\n\nThe LLM must then use only the information found in those retrieved snippets to generate its final response. If no relevant content is found, the LLM should clearly state that the information is not available.\n\nThe response should end with a file link for traceability, using `archivo_enlace` or `publicacion_enlace` when available.\n\nThis tool ensures that all answers are grounded strictly in official documentation and prevents hallucination or use of external/general knowledge.",
+        "topK": 10,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        5824,
+        -3280
+      ],
+      "id": "ec3e70a9-4da3-48d7-8d71-ef282c518580",
+      "name": "Postgres PGVector Store",
+      "credentials": {
+        "postgres": {
+          "id": "ynKOGEJCoUft6S3U",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Pablo te Enseña",
+        "height": 1340,
+        "width": 1240,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3808,
+        -3856
+      ],
+      "typeVersion": 1,
+      "id": "f51726e6-c8f6-46a2-ab4b-b5fec6cd7f13",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "v1/chat2",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        2784,
+        -2608
+      ],
+      "id": "628a3de4-3301-4c0e-bb62-72ec8d20555c",
+      "name": "Webhook",
+      "webhookId": "06fd5702-a9a6-4f6f-b675-eb852d4015c5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "error: 17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "error: 17": {
+      "main": [
+        [
+          {
+            "node": "Añadir: archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "respuesta": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Postgres PGVector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Añadir: archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Añadir: archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base_conocimiento": {
+      "main": [
+        [
+          {
+            "node": "Empresas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Empresas": {
+      "main": [
+        [
+          {
+            "node": "Prompt PHC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es comunidades home": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Prompt PHC": {
+      "main": [
+        [
+          {
+            "node": "Es comunidades home",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Añadir: archivo_informacion": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres PGVector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "base_conocimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "84f226dc-cbd1-48ea-a993-70d29011818d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3abb427c1903c5f4f21728cf3f6c837909bde89aecdd0996c4c99ac69c565ca5"
+  },
+  "id": "CI7jDPooE7srK9hs",
+  "tags": []
+}

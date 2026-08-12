@@ -1,0 +1,2585 @@
+{
+  "name": "Indexar archivos PHC IA v1 - Microsoft 365 pgvector",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "application/pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "6fda4977-f1ad-4b8d-bb61-a50f0591d83e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b22cccff-71c8-49b6-a3e5-513c5dfb81fe",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "^image/.*$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Images"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bfdbd379-a46a-4664-943a-66c1b5279e92",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "^audio/.*$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e376c44f-05eb-4c2d-9510-f95535855e7f",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "^(application/vnd.openxmlformats-officedocument.presentationml.presentation|application/vnd.ms-powerpoint|application/vnd.openxmlformats-officedocument.presentationml.template)$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Presentaciones"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9be85ba4-3432-4091-9bea-db4569d67d78",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "^(application/vnd.ms-excel|application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|application/vnd.openxmlformats-officedocument.spreadsheetml.template)$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Excel"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "0e7d08e8-2f6d-4589-84d4-3b0f5f6f32a9",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "text/plain",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Texto Plano"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "243a800d-8720-4178-a6d1-ae9b6a6f91bb",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "^(application/vnd.openxmlformats-officedocument.wordprocessingml.document|application/msword)$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Office Word"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9bf9c527-325e-464b-8ff5-8bd19b3a32ea",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "^(application/vnd.oasis.opendocument.presentation|application/vnd.oasis.opendocument.spreadsheet|application/vnd.oasis.opendocument.text)$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Libre Office"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cac0bc31-a565-497e-bebc-240eebd343c8",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "text/csv",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CSV"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "80d02f4b-2273-4b64-a514-5db3c9c2d8c5",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "text/markdown",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Markdown"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "136c8775-111b-4d69-8ef8-ab7a0d8f054b",
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "application/rtf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "RTF"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        320,
+        992
+      ],
+      "id": "5ddfa1fc-a9e6-4702-b736-22f9024272c1",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "your-index",
+          "mode": "list",
+          "cachedResultName": "your-index"
+        },
+        "options": {
+          "pineconeNamespace": "={{ $('base_conocimiento').item.json.base_conocimiento }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1,
+      "position": [
+        2608,
+        320
+      ],
+      "id": "1d8aca5a-321f-4dc3-b3e7-70b24efe67c5",
+      "name": "Pinecone Vector Store",
+      "alwaysOutputData": false,
+      "credentials": {
+        "pineconeApi": {
+          "id": "50Yf2FCS5u8tBj2p",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2176,
+        1024
+      ],
+      "id": "687ec88e-485f-4820-ba56-c5d55af1424e",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "WVefljpBJYcKN0FU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Validar texto",
+        "height": 240,
+        "width": 840,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1248,
+        800
+      ],
+      "typeVersion": 1,
+      "id": "2ea5e75f-aca4-479f-9b70-c51ea595a756",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "10953d66-aa7a-4754-a530-87ed6a137236",
+              "leftValue": "={{ $json.body.empresaId }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "b2d8e21a-c186-4ce7-8f4c-9652b49f9dc3",
+              "leftValue": "={{ $json.body.empresaNombre }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f4580488-0af1-43ea-bc72-a90538e0efbe",
+              "leftValue": "={{ $json.body.archivoId }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "495bc5e1-3272-4bdc-b890-23fd89f4e557",
+              "leftValue": "={{ $json.body.usuarioId }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "fa4d53c9-d3d5-42a6-b086-e2c657897728",
+              "leftValue": "={{ $json.body.archivoEnlace }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "1c909d0c-713d-43a9-92d6-b64687b595e1",
+              "leftValue": "={{ $json.body.archivoMimeTipo }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a439c1cc-acc0-428c-bcb4-ed42e621c2e1",
+              "leftValue": "={{ $json.body.grupoId }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "54cf321a-dc98-49ac-ba0d-551ed39b4992",
+              "leftValue": "={{ $json.body.publicacionId }}\nis not empty",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": "={{ false }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -576,
+        624
+      ],
+      "id": "c1460d7d-14e3-4417-bb5d-039a47d5ace7",
+      "name": "Validar datos obligatorios",
+      "notesInFlow": false,
+      "onError": "continueRegularOutput",
+      "notes": "Validar datos obligatorios"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        5200,
+        528
+      ],
+      "id": "fd032ba1-7f77-4e55-b32e-782d64e0bf5c",
+      "name": "Respond to Webhook",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=REEMPLAZAR_CON_URL_WEBHOOK_TEAMS",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"@type\": \"MessageCard\",\n  \"@context\": \"http://schema.org/extensions\",\n  \"themeColor\": \"0076D7\",\n  \"summary\": \"PHC IA - Indexación de archivo\",\n  \"sections\": [\n    {\n      \"activityTitle\": \"Archivo indexado\",\n      \"activityText\": \"{{ $json.teamsMensajeSeguimiento }}\",\n      \"facts\": [\n        {\n          \"name\": \"Estado\",\n          \"value\": \"{{ $json.error == 0 ? 'Exitoso' : 'Error ' + $json.error }}\"\n        },\n        {\n          \"name\": \"Mensaje\",\n          \"value\": \"{{ $json.mensaje || 'Sin observaciones' }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5424,
+        528
+      ],
+      "id": "4dd3c57a-018f-4b15-aa18-a8b0a854aab9",
+      "name": "Notificar a Microsoft Teams"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": "={{ $json.body.archivoId }}"
+      },
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "typeVersion": 1,
+      "position": [
+        96,
+        1136
+      ],
+      "id": "b441b554-79cb-4fe1-b2fc-c75374f1e0fd",
+      "name": "OneDrive: Descargar archivo",
+      "alwaysOutputData": false,
+      "credentials": {
+        "microsoftOneDriveOAuth2Api": {
+          "id": "pHBWSBzkF1AU7yC9",
+          "name": "Microsoft Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eabfc24c-913a-4409-a248-68df4c1c8d13",
+              "leftValue": "={{ $json.body.archivoMimeTipo }}",
+              "rightValue": "^(image/webp|image/jpeg|image/png|image/gif|video/.*|application/vnd.oasis.opendocument.presentation|application/vnd.oasis.opendocument.spreadsheet|application/vnd.oasis.opendocument.text|text/plain|application/rtf|application/msword|application/vnd.openxmlformats-officedocument.wordprocessingml.document|application/vnd.ms-powerpoint|application/vnd.openxmlformats-officedocument.presentationml.presentation|application/vnd.openxmlformats-officedocument.presentationml.template|application/vnd.ms-excel|application/vnd.openxmlformats-officedocument.spreadsheetml.sheet|application/vnd.openxmlformats-officedocument.spreadsheetml.template|text/csv|text/markdown|application/pdf)$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -352,
+        624
+      ],
+      "id": "fadd5174-26d5-4995-aa64-a83d793d25fd",
+      "name": "Validar archivos soportados",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "afacd4fe-c687-434b-86b1-10f3b7da9deb",
+              "name": "archivo_informacion",
+              "value": "==Título del documento:\n{{ $json.body.publicacionTitulo }}\nInformación adicional; para ampliar el contexto del documento indexado:\n{{ $json.body.archivoDescripcion }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1024,
+        624
+      ],
+      "id": "928feb9d-cfe1-4a98-b191-18227100d9ce",
+      "name": "archivo_informacion"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        992,
+        816
+      ],
+      "id": "7413ba5e-b594-4ef8-b418-2419e23138a3",
+      "name": "PDF",
+      "retryOnFail": false,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        992,
+        1008
+      ],
+      "id": "ecf99823-d209-4b45-93d8-771f82d21fc2",
+      "name": "Text",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "CHATGPT-4O-LATEST"
+        },
+        "text": "=Analice la imagen en detalle y extraiga toda la información textual y visual relevante que transmite, incluido el contenido escrito, los elementos visuales, la estructura y el contexto inferido. El resultado debe ser claro, descriptivo y apto para integrarse en una base de conocimientos de embeddings.\n\nEl usuario adicionalmente ha proveido la siguiente descripción:\n{{ $('Webhook').item.json.body.archivoDescripcion }}",
+        "inputType": "base64",
+        "options": {
+          "detail": "auto"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        544,
+        384
+      ],
+      "id": "ee8f8d80-4b25-45cc-85fc-747e10f4b2a8",
+      "name": "OpenAI: Analyze Image",
+      "alwaysOutputData": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "WVefljpBJYcKN0FU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        992,
+        528
+      ],
+      "id": "1163f56c-1f46-4de5-bdc0-6452e3842b44",
+      "name": "OpenAI: Analyze Audio",
+      "alwaysOutputData": false,
+      "credentials": {
+        "openAiApi": {
+          "id": "WVefljpBJYcKN0FU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c7e075f-ffa3-4e8f-aa93-b2bc7879405a",
+              "name": "contenido",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        672
+      ],
+      "id": "25167e5d-2787-4f1d-a7c6-5d5a0875b401",
+      "name": "contenido: PDF o Audio",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c7e075f-ffa3-4e8f-aa93-b2bc7879405a",
+              "name": "contenido",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        768,
+        240
+      ],
+      "id": "cbed03f6-44fd-4175-a60c-9682e1a96adb",
+      "name": "contenido: Video, Sheet, Presentacion o Imagen",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c7e075f-ffa3-4e8f-aa93-b2bc7879405a",
+              "name": "contenido",
+              "value": "= {{ $json.data }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1216,
+        1008
+      ],
+      "id": "b9e9a75f-c928-48f9-97b4-de6634a8c9ce",
+      "name": "contenido: Texto Plano",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b7d96ef2-587b-4c06-bfa0-dfe1ba13ad2a",
+              "name": "error",
+              "value": "=1",
+              "type": "number"
+            },
+            {
+              "id": "17feec19-825c-4831-b657-d588b60f9d70",
+              "name": "ids",
+              "value": "[]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4752,
+        864
+      ],
+      "id": "8dd3797c-b596-439c-8c25-f072bbc36aff",
+      "name": "Recibe: error"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb67cd97-efc1-4388-a2d1-ca9e2cef6760",
+              "name": "error",
+              "value": "=0",
+              "type": "number"
+            },
+            {
+              "id": "9d0bf18c-327a-4e16-a8bf-32b919bb0449",
+              "name": "documentosIds",
+              "value": "={{ $json.ids }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4752,
+        336
+      ],
+      "id": "0064afd0-2707-4b73-b5a1-d7f0ecbad55d",
+      "name": "error: 0"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6e1ecab4-d978-4c75-9c01-a9437f3572ca",
+              "name": "error",
+              "value": "={{ $json.error }}",
+              "type": "string"
+            },
+            {
+              "id": "302eb220-d431-477a-a6ba-ec4a2983ffc6",
+              "name": "documentosUuids",
+              "value": "={{ $json.documentosIds || $json.ids || [] }}",
+              "type": "array"
+            },
+            {
+              "id": "b55ba91a-840d-42da-8477-37d7a7ddb2e6",
+              "name": "mensaje",
+              "value": "={{ $json.mensaje || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "8b17e68d-dc08-4422-91ad-fa1bf90a114d",
+              "name": "teamsMensajeSeguimiento",
+              "value": "={{ $items(\"empresa_usuario_archivo_datos\")[0].json.empresa_usuario_archivo }}",
+              "type": "string"
+            },
+            {
+              "id": "6e87c3b6-a6e5-4b50-843d-c352b37138f3",
+              "name": "vector",
+              "value": "={{ $json.vector || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4976,
+        528
+      ],
+      "id": "02f19066-5358-433a-8c83-fbdfe2a624be",
+      "name": "Añadir: archivo_informacion"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f2b66237-b106-4002-bc2d-77f3b06f8d29",
+              "name": "contenido",
+              "value": "={{ $('Recibe: contenido y archivo_informacion').item.json.contenido }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2016,
+        496
+      ],
+      "id": "c73aa281-6fe6-41fa-8fbf-ffafa774b06c",
+      "name": "contenido: recibe contenido"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "543f8016-e050-4867-856a-e415075251cd",
+              "name": "contenido",
+              "value": "={{ $json.contenido }}\n\n{{ $('archivo_informacion').item.json.archivo_informacion }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1440,
+        672
+      ],
+      "id": "acaa7bc9-dea6-4815-be9b-c1fdae218162",
+      "name": "Recibe: contenido y archivo_informacion",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "766078a5-5ee4-4b7f-960b-9e6c22d09dcd",
+              "name": "content",
+              "value": "=",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        544,
+        144
+      ],
+      "id": "d7b565b0-3d9a-4eb9-9960-8aadbd99b737",
+      "name": "content: vacio"
+    },
+    {
+      "parameters": {
+        "claims": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.jwt",
+      "typeVersion": 1,
+      "position": [
+        -2000,
+        1072
+      ],
+      "id": "47c90ce2-db52-4680-bbd1-4afb58447aab",
+      "name": "JWT",
+      "credentials": {
+        "jwtAuth": {
+          "id": "Agqg17Fhan6q2Ao8",
+          "name": "JWT Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "Files[0].FileData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        768,
+        816
+      ],
+      "id": "1dfdfe30-a467-4242-b872-42b49d3f4952",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "curlImport": "",
+        "httpVariantWarning": "",
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/md/to/pdf",
+        "": "",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "File",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        1824
+      ],
+      "id": "aac2aea4-fa6a-4597-b71d-4a2caff353c7",
+      "name": "ConvertAPI: Markdown",
+      "extendsCredential": "convertApi",
+      "credentials": {
+        "convertApi": {
+          "id": "VTBvf2Sf8YM5nRAP",
+          "name": "ConvertAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "curlImport": "",
+        "httpVariantWarning": "",
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/pptx/to/pdf",
+        "": "",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "File",
+              "inputDataFieldName": "data"
+            },
+            {
+              "parameterType": "formData",
+              "name": "CompressPDF",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        672
+      ],
+      "id": "92570070-401d-4c8d-aa8e-bd85cca47cf2",
+      "name": "ConvertAPI: Presentaciones",
+      "extendsCredential": "convertApi",
+      "credentials": {
+        "convertApi": {
+          "id": "VTBvf2Sf8YM5nRAP",
+          "name": "ConvertAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "curlImport": "",
+        "httpVariantWarning": "",
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/docx/to/pdf",
+        "": "",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "File",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        1168
+      ],
+      "id": "e2a23b94-aca3-4b30-8aa9-16fb6768afed",
+      "name": "ConvertAPI: Word",
+      "extendsCredential": "convertApi",
+      "credentials": {
+        "convertApi": {
+          "id": "VTBvf2Sf8YM5nRAP",
+          "name": "ConvertAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "curlImport": "",
+        "httpVariantWarning": "",
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/odp/to/pdf",
+        "": "",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "File",
+              "inputDataFieldName": "data"
+            },
+            {
+              "parameterType": "formData",
+              "name": "CompressPDF",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        1632
+      ],
+      "id": "a198bd5e-f619-41fd-a4bc-9c42edd3f272",
+      "name": "ConvertAPI: LibreOffice",
+      "extendsCredential": "convertApi",
+      "credentials": {
+        "convertApi": {
+          "id": "VTBvf2Sf8YM5nRAP",
+          "name": "ConvertAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.archivoMimeTipo }}",
+                    "rightValue": "^video/.*$",
+                    "operator": {
+                      "type": "string",
+                      "operation": "regex"
+                    },
+                    "id": "45920859-925e-4989-9adb-240cb3de80e8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Videos"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "6e182741-349e-4182-b908-88d6516c0be2",
+                    "leftValue": "1",
+                    "rightValue": "1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "OneDrive"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -128,
+        624
+      ],
+      "id": "bfb06300-a082-47ce-a1bc-e021dc3a7a48",
+      "name": "Videos o OneDrive"
+    },
+    {
+      "parameters": {
+        "curlImport": "",
+        "httpVariantWarning": "",
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/rtf/to/pdf",
+        "": "",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "File",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        2016
+      ],
+      "id": "156c06ee-980f-4d42-8da3-9be80a2da914",
+      "name": "ConvertAPI: RTF",
+      "extendsCredential": "convertApi",
+      "credentials": {
+        "convertApi": {
+          "id": "VTBvf2Sf8YM5nRAP",
+          "name": "ConvertAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "curlImport": "",
+        "httpVariantWarning": "",
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/csv/to/pdf",
+        "": "",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "File",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        1440
+      ],
+      "id": "c70f37da-295f-4b16-b821-029196eacdb7",
+      "name": "ConvertAPI: CSV",
+      "extendsCredential": "convertApi",
+      "credentials": {
+        "convertApi": {
+          "id": "VTBvf2Sf8YM5nRAP",
+          "name": "ConvertAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "curlImport": "",
+        "httpVariantWarning": "",
+        "method": "POST",
+        "url": "https://v2.convertapi.com/convert/xlsx/to/pdf",
+        "": "",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "convertApi",
+        "provideSslCertificates": false,
+        "sendQuery": false,
+        "sendHeaders": false,
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "File",
+              "inputDataFieldName": "data"
+            },
+            {
+              "parameterType": "formData",
+              "name": "CompressPDF",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {},
+        "infoMessage": ""
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        864
+      ],
+      "id": "cf1888ed-56cc-4ef0-8c4b-4224c1c0257e",
+      "name": "ConvertAPI: Excel",
+      "extendsCredential": "convertApi",
+      "credentials": {
+        "convertApi": {
+          "id": "VTBvf2Sf8YM5nRAP",
+          "name": "ConvertAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 100
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterTokenSplitter",
+      "typeVersion": 1,
+      "position": [
+        2448,
+        928
+      ],
+      "id": "5fb22303-6d7f-481f-8a0a-c4eadd9d0a01",
+      "name": "Token Splitter"
+    },
+    {
+      "parameters": {
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "empresa_id",
+                "value": "={{ $json.body.empresaId }}"
+              },
+              {
+                "name": "archivo_enlace",
+                "value": "={{ $json.body.archivoEnlace }}"
+              },
+              {
+                "name": "categorias_ids",
+                "value": "={{ $json.body.categoriasIds }}"
+              },
+              {
+                "name": "grupo_id",
+                "value": "={{ $json.body.grupoId }}"
+              },
+              {
+                "name": "publicacion_id",
+                "value": "={{ $json.body.publicacionId }}"
+              },
+              {
+                "name": "comunidad_archivo_id",
+                "value": "={{ $json.body.archivoCompartidoId }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        624
+      ],
+      "id": "39cb6b34-a213-4c03-81b8-eaef5456d4a5",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "content": "PHC te ensena",
+        "height": 2020,
+        "width": 3640,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1456,
+        160
+      ],
+      "typeVersion": 1,
+      "id": "5a4fe9ae-e7a7-4610-922d-ccb6ec2e8262",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "jsCode": "const matches = $input?.first()?.json?.matches;\nif (!Array.isArray(matches)) {\n  throw new Error('La entrada no es un array válido');\n}\nconst allIds = [];\nfor (const match of matches) {\n  if (match && typeof match.id === 'string') {\n    allIds.push(match.id);\n  }\n}\nconst uniqueIds = [...new Set(allIds)];\nreturn { ids: uniqueIds };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3408,
+        496
+      ],
+      "id": "e34bad57-e4cc-465c-8044-3bc8a487800c",
+      "name": "documentosIds"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "142f63b1-62e7-4d44-9712-8978e81feaaa",
+              "name": "empresa_usuario_archivo",
+              "value": "==📂 Archivo: [{{ $json.body.publicacionTitulo }}]\n🔗 {{ $json.body.archivoEnlace }}\n🏢 Empresa: {{ $json.body.empresaNombre }}\n👤 Usuario: {{ $json.body.usuarioNombre }}\n👥 Comunidad de formación: {{ $json.body.grupoEnlace }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1776,
+        624
+      ],
+      "id": "54a0b8e7-3335-4f00-b13b-0f92ea845e91",
+      "name": "empresa_usuario_archivo_datos",
+      "notesInFlow": false,
+      "notes": "Contiene los datos de la empresa, del usuario y del archivo."
+    },
+    {
+      "parameters": {
+        "amount": 25
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2736,
+        496
+      ],
+      "id": "ee85c2b5-bf3c-4ea1-8453-0797fc0437ef",
+      "name": "Wait",
+      "webhookId": "b093055d-590c-4e13-9605-9f0722d3f514"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7f017fc4-a3ee-4932-8a89-0cac82094cae",
+              "leftValue": "={{ $json.ids }}",
+              "rightValue": {},
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3632,
+        496
+      ],
+      "id": "19cc87cf-04b1-4cce-bf11-84779c372f98",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb67cd97-efc1-4388-a2d1-ca9e2cef6760",
+              "name": "error",
+              "value": "=2",
+              "type": "number"
+            },
+            {
+              "id": "4b7a0036-dce7-429c-9248-509e486db29c",
+              "name": "mensaje",
+              "value": "=No se logró obtener los Uuids del documento indexado.",
+              "type": "string"
+            },
+            {
+              "id": "af083398-6697-48ce-81ba-d812fd5815e5",
+              "name": "vector",
+              "value": "=$('get_embeddings_ids').item.json.embedding",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4752,
+        528
+      ],
+      "id": "046d7ee5-715b-4a51-a3ae-74f7fc7a470e",
+      "name": "error: "
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.empresaId }}",
+                    "rightValue": "=1106",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "e0de0f93-9d31-4715-8a3d-27e76b26b0da"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PHC"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -800,
+        624
+      ],
+      "id": "51f5d139-03e4-482d-b3d6-937b1e40b851",
+      "name": "Empresas"
+    },
+    {
+      "parameters": {
+        "content": "## Inicio",
+        "height": 320,
+        "width": 1240
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1936,
+        464
+      ],
+      "typeVersion": 1,
+      "id": "30372ca9-c2b0-4aef-ac05-533eaeaba3b6",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Fin",
+        "height": 400,
+        "width": 1016
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4640,
+        288
+      ],
+      "typeVersion": 1,
+      "id": "0ebd9ae4-33a7-4922-b7ef-7c366be9e405",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b59623b4-2b35-4714-8a70-79503a78703b",
+              "name": "base_conocimiento",
+              "value": "=empresa_1106",
+              "type": "string"
+            },
+            {
+              "id": "811514da-9151-4e7b-b64d-6dbd26c4cd27",
+              "name": "base_conocimiento2",
+              "value": "=your_index",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1248,
+        624
+      ],
+      "id": "62cc8fde-1a53-4b8a-b73b-783ba1a97398",
+      "name": "base_conocimiento"
+    },
+    {
+      "parameters": {
+        "content": "",
+        "height": 520,
+        "width": 2172,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2352,
+        560
+      ],
+      "typeVersion": 1,
+      "id": "88031dd7-eed6-4e55-88c5-ea71990c942a",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://YOUR-INDEX-xxxxx.svc.YOUR-ENV.pinecone.io/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "pineconeApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\nJSON.stringify({\n  namespace: $items(\"base_conocimiento\")[0].json.base_conocimiento,\n  vector: $items(\"embeddings\")[0].json.data[0].embedding,\n  filter: {\n    publicacion_id: {\n      \"$eq\": $items(\"archivo_informacion\")[0].json.body.publicacionId\n    }\n  },\n  topK: 500,\n  includeValues: false,\n  includeMetadata: false\n})\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4080,
+        432
+      ],
+      "id": "19caae8a-fe3a-4bab-9367-40d867b4a787",
+      "name": "Obtener Embeddings Ids2",
+      "credentials": {
+        "pineconeApi": {
+          "id": "50Yf2FCS5u8tBj2p",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 40
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3856,
+        432
+      ],
+      "id": "bc8a5eaa-5a2a-4441-8f26-d595712cbf43",
+      "name": "Wait2",
+      "webhookId": "ec91ee6e-b4cc-403d-9189-6888b87f4588"
+    },
+    {
+      "parameters": {
+        "jsCode": "const matches = $input?.first()?.json?.matches;\nif (!Array.isArray(matches)) {\n  throw new Error('La entrada no es un array válido');\n}\nconst allIds = [];\nfor (const match of matches) {\n  if (match && typeof match.id === 'string') {\n    allIds.push(match.id);\n  }\n}\nconst uniqueIds = [...new Set(allIds)];\nreturn { ids: uniqueIds };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4304,
+        432
+      ],
+      "id": "bf38bdf1-8133-4281-8bf5-57d5183d39e2",
+      "name": "documentosIds2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7f017fc4-a3ee-4932-8a89-0cac82094cae",
+              "leftValue": "={{ $json.ids }}",
+              "rightValue": {},
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4528,
+        432
+      ],
+      "id": "a0d9bd19-59a2-4487-b6f4-6571c1b7adec",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://YOUR-INDEX-xxxxx.svc.YOUR-ENV.pinecone.io/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "pineconeApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\nJSON.stringify({\n  namespace: $items(\"base_conocimiento\")[0].json.base_conocimiento,\n  vector: $json.data[0].embedding,\n  filter: {\n    publicacion_id: {\n      \"$eq\": $items(\"archivo_informacion\")[0].json.body.publicacionId\n    }\n  },\n  topK: 500,\n  includeValues: false,\n  includeMetadata: false\n})\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3184,
+        496
+      ],
+      "id": "fe0a67b8-0d1f-49c1-9ff3-50ece33d4837",
+      "name": "get_embeddings_ids",
+      "executeOnce": true,
+      "credentials": {
+        "pineconeApi": {
+          "id": "50Yf2FCS5u8tBj2p",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/embeddings",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "text-embedding-3-small"
+            },
+            {
+              "name": "input",
+              "value": "=={{ $items(\"archivo_informacion\")[0].json.archivo_informacion }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2960,
+        496
+      ],
+      "id": "afb97dc6-18c1-4573-a9d7-411f42e3f540",
+      "name": "embeddings",
+      "credentials": {
+        "openAiApi": {
+          "id": "WVefljpBJYcKN0FU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.contenido }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Prohibido / Moderar",
+              "description": "Texto que vulnera normas de moderación: menciona violencia, abuso, contenido sexual explícito, discursos de odio, amenazas, autolesiones, promoción de drogas o actividades ilegales."
+            }
+          ]
+        },
+        "options": {
+          "fallback": "other",
+          "systemPromptTemplate": "Eres un clasificador estricto. Solo devuelve una de las categorías listadas.\nCategorías y definiciones:\n{categories}\n\nInstrucciones:\n- Asigna SOLO una categoría (no inventes nuevas).\n- Si el texto viola políticas (ofensivo, sexual explícito, violencia, discriminación, ilegal), prioriza Prohibido / Moderar.\n- Si no hay evidencia clara, asigna other.\n\nImportante respetar el formato de salida establecido",
+          "enableAutoFixing": true,
+          "batching": {}
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        1664,
+        672
+      ],
+      "id": "6d4d6ee6-aee3-4daf-9e18-94786bf9160a",
+      "name": "Validador de contenido",
+      "notesInFlow": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "watchFolder": true,
+        "folderId": {
+          "__rl": true,
+          "value": "01SBCQBN73ASCYS4DWZZBYFPA4NS5Q6WU3",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOneDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2432,
+        624
+      ],
+      "id": "162818eb-80a7-4caf-9c51-1009509d71bb",
+      "name": "Microsoft OneDrive Trigger",
+      "credentials": {
+        "microsoftOneDriveOAuth2Api": {
+          "id": "pHBWSBzkF1AU7yC9",
+          "name": "Microsoft Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const file = $input.first().json;\n\nfunction numericIdFromString(str) {\n  let hash = 0;\n  const text = String(str || '');\n  for (let i = 0; i < text.length; i++) {\n    hash = ((hash << 5) - hash) + text.charCodeAt(i);\n    hash |= 0;\n  }\n  return Math.abs(hash);\n}\n\nreturn [\n  {\n    json: {\n      body: {\n        empresaId: 1106,\n        empresaNombre: 'PHC Servicios Integrados',\n\n        archivoId: file.id,\n        archivoEnlace: file.webUrl || '',\n        archivoMimeTipo: file.mimeType || 'application/octet-stream',\n\n        usuarioId: 1,\n        usuarioNombre: file.createdBy?.user?.displayName || 'SharePoint PHC',\n\n        grupoId: 0,\n        grupoEnlace: 'Repositorio regulatorio PHC',\n\n        publicacionId: numericIdFromString(file.id),\n        publicacionTitulo: file.name || '',\n\n        archivoDescripcion: 'Documento de conocimiento regulatorio CREG estructurado para consulta desde Pablo IA.',\n\n        categoriasIds: ['CREG', 'regulacion', 'energia', 'PHC'],\n\n        archivoCompartidoId: file.id,\n\n        tipoDocumento: 'Documento de conocimiento regulatorio',\n        entidad: 'CREG',\n        tema: 'Regulación del sector eléctrico colombiano',\n        fuente: 'SharePoint PHC - Repositorio Indexación'\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2128,
+        624
+      ],
+      "id": "cfdf1ba5-8a68-46ae-b147-8a010604b84b",
+      "name": "webhook"
+    },
+    {
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1520,
+        352
+      ],
+      "id": "e6f1e6e2-2717-47bd-8e56-7c14179e5682",
+      "name": "Microsoft Graph - Convertir a PDF",
+      "credentials": {
+        "microsoftOAuth2Api": {
+          "id": "dE2QS0y1HEjM8bLe",
+          "name": "Microsoft account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        1808,
+        1216
+      ],
+      "id": "98aec915-1074-4ef9-9f26-f47735fa8136",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "O0cuKSdRRZTKfnKW",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "embeddingBatchSize": 512,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        2336,
+        192
+      ],
+      "id": "7400ddbe-c8e5-4be9-ae3b-97ac02f30045",
+      "name": "Postgres PGVector Store",
+      "credentials": {
+        "postgres": {
+          "id": "ynKOGEJCoUft6S3U",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "PDF",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OpenAI: Analyze Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OpenAI: Analyze Audio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ConvertAPI: Presentaciones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ConvertAPI: Excel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ConvertAPI: Word",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ConvertAPI: LibreOffice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ConvertAPI: CSV",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ConvertAPI: Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ConvertAPI: RTF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Postgres PGVector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "main": [
+        []
+      ]
+    },
+    "Validar datos obligatorios": {
+      "main": [
+        [
+          {
+            "node": "Validar archivos soportados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "Notificar a Microsoft Teams",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OneDrive: Descargar archivo": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar archivos soportados": {
+      "main": [
+        [
+          {
+            "node": "Videos o OneDrive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "archivo_informacion": {
+      "main": [
+        [
+          {
+            "node": "Empresas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PDF": {
+      "main": [
+        [
+          {
+            "node": "contenido: PDF o Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text": {
+      "main": [
+        [
+          {
+            "node": "contenido: Texto Plano",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Analyze Image": {
+      "main": [
+        [
+          {
+            "node": "contenido: Video, Sheet, Presentacion o Imagen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Analyze Audio": {
+      "main": [
+        [
+          {
+            "node": "contenido: PDF o Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "contenido: PDF o Audio": {
+      "main": [
+        [
+          {
+            "node": "Recibe: contenido y archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "contenido: Video, Sheet, Presentacion o Imagen": {
+      "main": [
+        [
+          {
+            "node": "Recibe: contenido y archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "contenido: Texto Plano": {
+      "main": [
+        [
+          {
+            "node": "Recibe: contenido y archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recibe: error": {
+      "main": [
+        [
+          {
+            "node": "Añadir: archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "error: 0": {
+      "main": [
+        [
+          {
+            "node": "Añadir: archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Añadir: archivo_informacion": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "contenido: recibe contenido": {
+      "main": [
+        [
+          {
+            "node": "Postgres PGVector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recibe: contenido y archivo_informacion": {
+      "main": [
+        [
+          {
+            "node": "Validador de contenido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "content: vacio": {
+      "main": [
+        [
+          {
+            "node": "contenido: Video, Sheet, Presentacion o Imagen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JWT": {
+      "main": [
+        []
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertAPI: Markdown": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertAPI: Presentaciones": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertAPI: Word": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertAPI: LibreOffice": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Videos o OneDrive": {
+      "main": [
+        [
+          {
+            "node": "content: vacio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OneDrive: Descargar archivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertAPI: RTF": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertAPI: CSV": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertAPI: Excel": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Postgres PGVector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "documentosIds": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "empresa_usuario_archivo_datos": {
+      "main": [
+        [
+          {
+            "node": "base_conocimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "embeddings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "error: 0",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "error: ": {
+      "main": [
+        [
+          {
+            "node": "Añadir: archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Empresas": {
+      "main": [
+        [
+          {
+            "node": "Validar datos obligatorios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base_conocimiento": {
+      "main": [
+        [
+          {
+            "node": "archivo_informacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Obtener Embeddings Ids2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Embeddings Ids2": {
+      "main": [
+        [
+          {
+            "node": "documentosIds2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "documentosIds2": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "error: 0",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "error: ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_embeddings_ids": {
+      "main": [
+        [
+          {
+            "node": "documentosIds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "embeddings": {
+      "main": [
+        [
+          {
+            "node": "get_embeddings_ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validador de contenido": {
+      "main": [
+        [
+          {
+            "node": "Recibe: error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "contenido: recibe contenido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft OneDrive Trigger": {
+      "main": [
+        [
+          {
+            "node": "webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "webhook": {
+      "main": [
+        [
+          {
+            "node": "empresa_usuario_archivo_datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Validador de contenido",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres PGVector Store": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "c8a13d8a-de3c-4220-aaf0-36b9fc26169e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3abb427c1903c5f4f21728cf3f6c837909bde89aecdd0996c4c99ac69c565ca5"
+  },
+  "id": "9HCFcMGIgFzgWA0u",
+  "tags": []
+}
